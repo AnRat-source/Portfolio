@@ -362,7 +362,7 @@
         <section id="about" aria-labelledby="about-title">
           <div class="section-head"><div><span class="eyebrow">04 / about me</span><h2 id="about-title">Who am I?</h2></div><p class="section-copy">The person who made all this stuff.</p></div>
           <div class="about-layout">
-            <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/file_0000000003a4821196e3da51f7464a52.png" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
+            <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/web/file_0000000003a4821196e3da51f7464a52.webp" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
             <div class="about-copy">
               <article class="about-intro"><h3>Hi, I’m AnRat — you can call me Seph.</h3><p>I make games, websites, graphics, and whatever little side project has my attention that week. Most of my work starts as “wouldn’t it be cool if…” and ends with way too many tabs open, a bunch of notes, and something that actually works.</p></article>
               <div class="about-details">
@@ -489,21 +489,29 @@
 
         function initialiseAboutSlideshow(portrait) {
           const photos = [
-            'assets/aurafarming/file_0000000003a4821196e3da51f7464a52.png',
-            'assets/aurafarming/file_0000000019b881fab89c9ef3a75f51e4.png',
-            'assets/aurafarming/file_000000003c3c81fa8178d932bc6e9458.png',
-            'assets/aurafarming/file_0000000061d882118cfb182685ef5045.png',
-            'assets/aurafarming/file_0000000075848211b9203b71b003d21b.png',
-            'assets/aurafarming/file_0000000077f481fa8d641c7e969a2593.png',
-            'assets/aurafarming/file_0000000095f881fab6cdb0c01e6c8f4c.png',
-            'assets/aurafarming/file_00000000ae9c8211aac6a670fcbb59e1.png'
+            'assets/aurafarming/web/file_0000000003a4821196e3da51f7464a52.webp',
+            'assets/aurafarming/web/file_0000000019b881fab89c9ef3a75f51e4.webp',
+            'assets/aurafarming/web/file_000000003c3c81fa8178d932bc6e9458.webp',
+            'assets/aurafarming/web/file_0000000061d882118cfb182685ef5045.webp',
+            'assets/aurafarming/web/file_0000000075848211b9203b71b003d21b.webp',
+            'assets/aurafarming/web/file_0000000077f481fa8d641c7e969a2593.webp',
+            'assets/aurafarming/web/file_0000000095f881fab6cdb0c01e6c8f4c.webp',
+            'assets/aurafarming/web/file_00000000ae9c8211aac6a670fcbb59e1.webp'
           ];
           const frames = [...portrait.querySelectorAll('img')];
-          if (frames.length < 2 || reducedMotion.matches) return;
+          if (frames.length < 2) return;
 
           const shuffle = values => [...values].sort(() => Math.random() - .5);
+          let lastPhoto = '';
+          try { lastPhoto = window.sessionStorage.getItem('anrat-last-about-photo') || ''; } catch {}
+          const initialChoices = photos.filter(photo => photo !== lastPhoto);
+          const initialPhoto = initialChoices[Math.floor(Math.random() * initialChoices.length)] || photos[0];
+          frames[0].src = initialPhoto;
+          try { window.sessionStorage.setItem('anrat-last-about-photo', initialPhoto); } catch {}
+
+          if (reducedMotion.matches) return;
           let visible = 0;
-          let upcoming = shuffle(photos.filter(photo => photo !== frames[visible].getAttribute('src')));
+          let upcoming = shuffle(photos.filter(photo => photo !== initialPhoto));
 
           const revealNextPhoto = () => {
             if (!upcoming.length) upcoming = shuffle(photos.filter(photo => photo !== frames[visible].getAttribute('src')));
@@ -518,6 +526,7 @@
               outgoing.alt = '';
               incoming.removeAttribute('aria-hidden');
               outgoing.setAttribute('aria-hidden', 'true');
+              try { window.sessionStorage.setItem('anrat-last-about-photo', nextPhoto); } catch {}
               visible = 1 - visible;
             };
             incoming.onload = reveal;
