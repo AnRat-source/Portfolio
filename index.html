@@ -186,21 +186,9 @@
       .plain-panel p { margin: 0; line-height: 1.75; color: var(--muted); font-size: .91rem; }
       .about-layout { display: grid; grid-template-columns: minmax(230px, .66fr) minmax(0, 1.34fr); gap: 18px; }
       .about-portrait { position: relative; min-height: 430px; overflow: hidden; border: 1px solid var(--line); background: #151124; }
-      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.62); }
-      .about-portrait img.is-visible { opacity: 1; animation: portrait-night 60s ease-in-out both; }
-      .about-portrait img[data-portrait="train"].is-visible { animation-name: portrait-train; }
-      .about-portrait img[data-portrait="skyline"].is-visible { animation-name: portrait-skyline; }
-      .about-portrait img[data-portrait="garden"].is-visible { animation-name: portrait-garden; }
-      .about-portrait img[data-portrait="sunset"].is-visible { animation-name: portrait-sunset; }
-      .about-portrait img[data-portrait="arcade"].is-visible { animation-name: portrait-arcade; }
-      .about-portrait img[data-portrait="harbor"].is-visible { animation-name: portrait-harbor; }
-      @keyframes portrait-night { 0% { transform: translate3d(-14%, 13%, 0) scale(1.62); } 100% { transform: translate3d(-20%, 8%, 0) scale(1.62); } }
-      @keyframes portrait-train { 0% { transform: translate3d(8%, 9%, 0) scale(1.62); } 100% { transform: translate3d(13%, 4%, 0) scale(1.62); } }
-      @keyframes portrait-skyline { 0% { transform: translate3d(-23%, 11%, 0) scale(1.62); } 100% { transform: translate3d(-28%, 5%, 0) scale(1.62); } }
-      @keyframes portrait-garden { 0% { transform: translate3d(3%, 17%, 0) scale(1.62); } 100% { transform: translate3d(-3%, 10%, 0) scale(1.62); } }
-      @keyframes portrait-sunset { 0% { transform: translate3d(-16%, 15%, 0) scale(1.62); } 100% { transform: translate3d(-21%, 9%, 0) scale(1.62); } }
-      @keyframes portrait-arcade { 0% { transform: translate3d(-16%, 15%, 0) scale(1.62); } 100% { transform: translate3d(-22%, 8%, 0) scale(1.62); } }
-      @keyframes portrait-harbor { 0% { transform: translate3d(-16%, 8%, 0) scale(1.62); } 100% { transform: translate3d(-22%, 3%, 0) scale(1.62); } }
+      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.42); }
+      .about-portrait img.is-visible { opacity: 1; animation: portrait-drift 60s ease-in-out both; }
+      @keyframes portrait-drift { 0% { transform: translate3d(-10%, -7%, 0) scale(1.42); } 42% { transform: translate3d(10%, -4%, 0) scale(1.42); } 76% { transform: translate3d(4%, 9%, 0) scale(1.42); } 100% { transform: translate3d(-8%, 6%, 0) scale(1.42); } }
       .about-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(10, 7, 22, .86) 100%); }
       .portrait-label { position: absolute; z-index: 1; right: 15px; bottom: 14px; left: 15px; color: #eee9ff; font: .66rem "DM Mono", monospace; letter-spacing: .08em; }
       @media (prefers-reduced-motion: reduce) { .about-portrait img { animation: none; object-position: center; transform: none; transition: none; } }
