@@ -195,6 +195,9 @@
       .about-copy { display: grid; gap: 18px; }
       .about-intro { padding: 34px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(39, 29, 69, .7), rgba(12, 21, 38, .56)); }
       .about-intro h3 { max-width: 600px; margin: 0 0 15px; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.02; letter-spacing: -.06em; }
+      .rotating-name { color: var(--lavender); font-family: "DM Mono", monospace; letter-spacing: -.07em; white-space: nowrap; }
+      .name-cursor { display: inline-block; margin-left: .07em; color: var(--lavender); font: .78em "DM Mono", monospace; animation: name-cursor-blink 1s steps(1, end) infinite; }
+      @keyframes name-cursor-blink { 50% { opacity: 0; } }
       .about-intro p { max-width: 650px; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
       .about-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .about-details .plain-panel { min-height: 0; }
@@ -364,7 +367,7 @@
           <div class="about-layout">
             <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/web/file_0000000003a4821196e3da51f7464a52.webp" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
             <div class="about-copy">
-              <article class="about-intro"><h3>Hi, I’m AnRat — you can call me Seph.</h3><p>I make games, websites, graphics, and whatever little side project has my attention that week. Most of my work starts as “wouldn’t it be cool if…” and ends with way too many tabs open, a bunch of notes, and something that actually works.</p></article>
+              <article class="about-intro"><h3>Hi, I’m AnRat — you can call me <span class="rotating-name" data-rotating-names="Seph|Aqua|Mizuki|アクワー、瑞稀">Seph</span><span class="name-cursor" aria-hidden="true">_</span></h3><p>I make games, websites, graphics, and whatever little side project has my attention that week. Most of my work starts as “wouldn’t it be cool if…” and ends with way too many tabs open, a bunch of notes, and something that actually works.</p></article>
               <div class="about-details">
                 <article class="plain-panel"><h3>How I work</h3><p>I like being around for the whole thing: the first dumb idea, the mechanics, the UI, the bugs nobody expected, and the part where it finally feels right. Being able to handle both code and visuals keeps the work from feeling disconnected.</p></article>
                 <article class="plain-panel"><h3>Always exploring</h3><p>When I’m not building a game, I’m usually poking at websites, 3D scenes, shaders, graphics, or some tiny tool that saves me five minutes. Those little experiments tend to become real projects eventually.</p><div class="tag-list"><span class="tag">GAME SYSTEMS</span><span class="tag">WEB INTERFACES</span><span class="tag">UI DESIGN</span><span class="tag">3D &amp; SHADERS</span><span class="tag">TOOLS</span><span class="tag">GRAPHICS</span></div></article>
@@ -535,6 +538,40 @@
           };
 
           window.setInterval(revealNextPhoto, 6 * 60 * 1000);
+        }
+
+        function initialiseRotatingName(element) {
+          const names = (element.dataset.rotatingNames || '').split('|').filter(Boolean);
+          if (names.length < 2 || reducedMotion.matches) return;
+          let current = 0;
+
+          const replaceName = () => {
+            const next = (current + 1) % names.length;
+            const erase = () => {
+              const characters = Array.from(element.textContent);
+              if (characters.length) {
+                characters.pop();
+                element.textContent = characters.join('');
+                window.setTimeout(erase, 48);
+                return;
+              }
+              type();
+            };
+            const type = () => {
+              const characters = Array.from(element.textContent);
+              const nextCharacters = Array.from(names[next]);
+              if (characters.length < nextCharacters.length) {
+                element.textContent += nextCharacters[characters.length];
+                window.setTimeout(type, 82);
+                return;
+              }
+              current = next;
+              window.setTimeout(replaceName, 2400);
+            };
+            erase();
+          };
+
+          window.setTimeout(replaceName, 2600);
         }
 
         document.querySelectorAll('[data-start-year]').forEach(element => {
@@ -879,11 +916,12 @@
               gl.uniform2f(uniforms.resolution, width, height);
               gl.uniform2f(uniforms.imageResolution, image.videoWidth || image.naturalWidth, image.videoHeight || image.naturalHeight);
               const scroll = Math.min(window.scrollY / Math.max(window.innerHeight * 2, 1), 1);
-              gl.uniform2f(uniforms.offset, pointer.x * .018, pointer.y * .012 + scroll * .08);
+              canvas.style.filter = 'blur(' + (6 + scroll * 14) + 'px) brightness(1.13) saturate(1.24) drop-shadow(0 0 28px rgba(218, 104, 255, .72))';
+              gl.uniform2f(uniforms.offset, pointer.x * .018, pointer.y * .012 + scroll * .2);
               // Negative clip-space Y moves the complete artwork down, independently
               // of the cursor and scroll-based depth offsets.
               const introBaseY = -0.03;
-              gl.uniform1f(uniforms.cameraLift, introBaseY + scroll * -.08);
+              gl.uniform1f(uniforms.cameraLift, introBaseY + scroll * -.17);
               gl.uniform3f(uniforms.edgeColor, 14 / 255, 7 / 255, 25 / 255);
               gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
             };
@@ -960,7 +998,7 @@
           const render = () => {
             queued = false;
             const scroll = Math.min(window.scrollY / Math.max(window.innerHeight * 1.8, 1), 1);
-            background.style.transform = `translate3d(${pointer.x * 13}px, ${pointer.y * 9 - scroll * 30}px, 0) scale(1.05)`;
+            background.style.transform = `translate3d(${pointer.x * 13}px, ${pointer.y * 9 - scroll * 70}px, 0) scale(1.08)`;
             foreground.style.transform = 'translate3d(0, 0, 0)';
           };
           const requestRender = () => { if (!queued) { queued = true; window.requestAnimationFrame(render); } };
@@ -977,6 +1015,7 @@
         document.querySelectorAll('[aria-roledescription="carousel"]').forEach(initialiseCarousel);
         document.querySelectorAll('[data-featured-builds]').forEach(initialiseFeaturedBuilds);
         document.querySelectorAll('[data-portrait-slideshow]').forEach(initialiseAboutSlideshow);
+        document.querySelectorAll('[data-rotating-names]').forEach(initialiseRotatingName);
         (() => {
           const grid = document.querySelector('#contribution-grid');
           const status = document.querySelector('#github-status');
