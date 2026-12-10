@@ -186,9 +186,21 @@
       .plain-panel p { margin: 0; line-height: 1.75; color: var(--muted); font-size: .91rem; }
       .about-layout { display: grid; grid-template-columns: minmax(230px, .66fr) minmax(0, 1.34fr); gap: 18px; }
       .about-portrait { position: relative; min-height: 430px; overflow: hidden; border: 1px solid var(--line); background: #151124; }
-      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.42); }
-      .about-portrait img.is-visible { opacity: 1; animation: portrait-drift 60s ease-in-out both; }
-      @keyframes portrait-drift { 0% { transform: translate3d(-10%, -7%, 0) scale(1.42); } 42% { transform: translate3d(10%, -4%, 0) scale(1.42); } 76% { transform: translate3d(4%, 9%, 0) scale(1.42); } 100% { transform: translate3d(-8%, 6%, 0) scale(1.42); } }
+      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.62); }
+      .about-portrait img.is-visible { opacity: 1; animation: portrait-night 60s ease-in-out both; }
+      .about-portrait img[data-portrait="train"].is-visible { animation-name: portrait-train; }
+      .about-portrait img[data-portrait="skyline"].is-visible { animation-name: portrait-skyline; }
+      .about-portrait img[data-portrait="garden"].is-visible { animation-name: portrait-garden; }
+      .about-portrait img[data-portrait="sunset"].is-visible { animation-name: portrait-sunset; }
+      .about-portrait img[data-portrait="arcade"].is-visible { animation-name: portrait-arcade; }
+      .about-portrait img[data-portrait="harbor"].is-visible { animation-name: portrait-harbor; }
+      @keyframes portrait-night { 0% { transform: translate3d(-14%, 13%, 0) scale(1.62); } 100% { transform: translate3d(-20%, 8%, 0) scale(1.62); } }
+      @keyframes portrait-train { 0% { transform: translate3d(8%, 9%, 0) scale(1.62); } 100% { transform: translate3d(13%, 4%, 0) scale(1.62); } }
+      @keyframes portrait-skyline { 0% { transform: translate3d(-23%, 11%, 0) scale(1.62); } 100% { transform: translate3d(-28%, 5%, 0) scale(1.62); } }
+      @keyframes portrait-garden { 0% { transform: translate3d(3%, 17%, 0) scale(1.62); } 100% { transform: translate3d(-3%, 10%, 0) scale(1.62); } }
+      @keyframes portrait-sunset { 0% { transform: translate3d(-16%, 15%, 0) scale(1.62); } 100% { transform: translate3d(-21%, 9%, 0) scale(1.62); } }
+      @keyframes portrait-arcade { 0% { transform: translate3d(-16%, 15%, 0) scale(1.62); } 100% { transform: translate3d(-22%, 8%, 0) scale(1.62); } }
+      @keyframes portrait-harbor { 0% { transform: translate3d(-16%, 8%, 0) scale(1.62); } 100% { transform: translate3d(-22%, 3%, 0) scale(1.62); } }
       .about-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(10, 7, 22, .86) 100%); }
       .portrait-label { position: absolute; z-index: 1; right: 15px; bottom: 14px; left: 15px; color: #eee9ff; font: .66rem "DM Mono", monospace; letter-spacing: .08em; }
       @media (prefers-reduced-motion: reduce) { .about-portrait img { animation: none; object-position: center; transform: none; transition: none; } }
@@ -366,7 +378,7 @@
         <section id="about" aria-labelledby="about-title">
           <div class="section-head"><div><span class="eyebrow">04 / about me</span><h2 id="about-title">Who am I?</h2></div><p class="section-copy">The person who made all this stuff.</p></div>
           <div class="about-layout">
-            <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/web/file_0000000003a4821196e3da51f7464a52.webp" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
+            <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/web/file_0000000003a4821196e3da51f7464a52.webp" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">AnRat / アクワー</figcaption></figure>
             <div class="about-copy">
               <article class="about-intro"><h3>Hi, I’m AnRat — you can call me <span class="rotating-name" data-rotating-names="Seph|Aqua|Mizuki|アクワー|瑞稀">Seph</span><span class="name-cursor" aria-hidden="true">_</span></h3><p>I make games, websites, graphics, and whatever little side project has my attention that week. Most of my work starts as “wouldn’t it be cool if…” and ends with way too many tabs open, a bunch of notes, and something that actually works.</p></article>
               <div class="about-details">
@@ -498,10 +510,18 @@
             'assets/aurafarming/web/file_000000003c3c81fa8178d932bc6e9458.webp',
             'assets/aurafarming/web/file_0000000061d882118cfb182685ef5045.webp',
             'assets/aurafarming/web/file_0000000075848211b9203b71b003d21b.webp',
-            'assets/aurafarming/web/file_0000000077f481fa8d641c7e969a2593.webp',
             'assets/aurafarming/web/file_0000000095f881fab6cdb0c01e6c8f4c.webp',
             'assets/aurafarming/web/file_00000000ae9c8211aac6a670fcbb59e1.webp'
           ];
+          const cameraForPhoto = photo => {
+            if (photo.includes('19b881')) return 'train';
+            if (photo.includes('3c3c81')) return 'skyline';
+            if (photo.includes('61d882')) return 'garden';
+            if (photo.includes('758482')) return 'sunset';
+            if (photo.includes('95f881')) return 'arcade';
+            if (photo.includes('ae9c82')) return 'harbor';
+            return 'night';
+          };
           const frames = [...portrait.querySelectorAll('img')];
           if (frames.length < 2) return;
 
@@ -511,6 +531,7 @@
           const initialChoices = photos.filter(photo => photo !== lastPhoto);
           const initialPhoto = initialChoices[Math.floor(Math.random() * initialChoices.length)] || photos[0];
           frames[0].src = initialPhoto;
+          frames[0].dataset.portrait = cameraForPhoto(initialPhoto);
           try { window.sessionStorage.setItem('anrat-last-about-photo', initialPhoto); } catch {}
 
           if (reducedMotion.matches) return;
@@ -542,6 +563,7 @@
               visible = 1 - visible;
             };
             incoming.onload = reveal;
+            incoming.dataset.portrait = cameraForPhoto(nextPhoto);
             incoming.src = nextPhoto;
             if (incoming.complete) reveal();
           };
@@ -553,9 +575,11 @@
           const names = (element.dataset.rotatingNames || '').split('|').filter(Boolean);
           if (names.length < 2 || reducedMotion.matches) return;
           let current = 0;
+          let recent = [current];
 
           const replaceName = () => {
-            const next = (current + 1) % names.length;
+            const candidates = names.map((_, index) => index).filter(index => !recent.includes(index));
+            const next = candidates[Math.floor(Math.random() * candidates.length)];
             const erase = () => {
               const characters = Array.from(element.textContent);
               if (characters.length) {
@@ -575,6 +599,7 @@
                 return;
               }
               current = next;
+              recent = [...recent, current].slice(-2);
               window.setTimeout(replaceName, 2400);
             };
             erase();
