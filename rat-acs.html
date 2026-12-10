@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,400;0,500;0,600;1,400&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
     <style>
       :root { --ink:#f0ecff; --muted:#c6badf; --quiet:#9485af; --panel:rgba(19,10,34,.9); --line:rgba(229,216,255,.18); --lavender:#c0a7ff; --lavender-light:#e3d7ff; --bg:#0e0719; }
       * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; color:var(--ink); background:var(--bg); font-family:"Ubuntu Mono",monospace; overflow-x:hidden; -webkit-user-select:none; user-select:none; }
@@ -44,6 +44,59 @@
       .shell { position:relative; z-index:1; background:rgba(16,17,22,.38); backdrop-filter:blur(15px) saturate(1.08); -webkit-backdrop-filter:blur(15px) saturate(1.08); box-shadow:0 0 80px rgba(0,0,0,.34); } .site-header { background:rgba(23,24,32,.48); backdrop-filter:blur(18px) saturate(1.1); -webkit-backdrop-filter:blur(18px) saturate(1.1); } main { background:rgba(16,17,22,.22); } .hero { background:transparent; }
       @keyframes city-sway { 0% { transform:scale(1.03) translate3d(-.7%,-.45%,0) rotate(-.12deg); } 38% { transform:scale(1.03) translate3d(.65%,.3%,0) rotate(.1deg); } 72% { transform:scale(1.03) translate3d(-.3%,.6%,0) rotate(-.08deg); } 100% { transform:scale(1.03) translate3d(.45%,-.55%,0) rotate(.12deg); } }
       @media (max-width:760px) { .shell { width:min(100% - 20px,1240px); } .site-header { min-height:80px; padding:0 0 0 18px; align-items:flex-start; flex-direction:column; } .brand { height:30px; padding-top:9px; } .window-controls { height:30px; } .window-controls span { width:32px; } .editor-tabs { width:100%; min-height:42px; margin-left:0; border-top:1px solid var(--line); } .editor-tabs .editor-tab { min-width:116px; height:37px; } .hero { grid-template-columns:1fr; min-height:auto; } .hero-copy { padding:66px 28px 46px 61px; } .hero-media { width:auto; margin:0 28px 28px 61px; min-height:0; aspect-ratio:16 / 9; border:1px solid #393b49; } main > section { padding-right:28px; padding-left:61px; } section:not(.hero)::before { left:14px; width:28px; } .section-head,.update,footer { align-items:flex-start; flex-direction:column; } .milestone { grid-template-columns:38px minmax(0,1fr); gap:17px; } .timeline::before { left:14px; } .marker { width:29px; height:29px; } .status { justify-self:start; grid-column:2; } .focus-grid,.roadmap-grid,.module-deck { grid-template-columns:1fr; } .module-deck > div { min-height:auto; border-top:1px solid var(--line); border-left:0; } .module-deck > div:first-child { border-top:0; } .dev-log { grid-template-columns:1fr; gap:14px; } .log-list { grid-template-columns:1fr; } footer { margin:0; padding-left:61px; } } @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
+      /* Project documentation redesign */
+      :root { --bg:#101013; --panel:#19191f; --line:#303039; --lavender:#bba1ed; --lavender-light:#bba1ed; --ink:#e8e5ed; --muted:#aaa7b1; --quiet:#777481; }
+      html { background:var(--bg); } body { color:var(--ink); background:var(--bg); font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+      body::before, body::after, main::before, main::after { display:none; }
+      .shell { width:min(1440px,calc(100% - 64px)); min-height:100vh; border:0; background:transparent; box-shadow:none; }
+      .site-header { position:relative; min-height:66px; padding:0; border:0; border-bottom:1px solid var(--line); background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+      .brand { font-family:Inter,ui-sans-serif,system-ui,sans-serif; font-size:.92rem; letter-spacing:-.02em; }
+      .brand::after { content:"Project notes"; color:var(--quiet); font: .72rem "Cascadia Code","Ubuntu Mono",monospace; letter-spacing:0; }
+      .brand-mark, .window-controls { display:none; }
+      .editor-tabs { align-self:auto; gap:18px; margin-left:auto; padding:0; overflow:visible; }
+      .editor-tabs .editor-tab { display:block; min-width:0; width:auto; height:auto; padding:4px 0; border:0; border-bottom:1px solid transparent; border-radius:0; color:var(--muted); background:transparent; font:.73rem "Cascadia Code","Ubuntu Mono",monospace; }
+      .editor-tabs .editor-tab::before, .editor-tabs .editor-tab::after { display:none; }
+      .editor-tabs .editor-tab:hover, .editor-tabs .editor-tab.is-active { color:var(--lavender); border-bottom-color:var(--lavender); background:transparent; box-shadow:none; }
+      main { background:transparent; } main > section { padding:74px 0; border-bottom:1px solid var(--line); }
+      section:not(.hero), .hero { background:transparent; } section:not(.hero)::before, section:not(.hero)::after { display:none; }
+      .hero { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,.92fr); gap:clamp(32px,6vw,112px); align-items:center; }
+      .hero-copy { padding:0; } .eyebrow,.version,.status,.module-deck span,.focus span { color:var(--lavender); font-family:"Cascadia Code","Ubuntu Mono",monospace; letter-spacing:.02em; text-transform:none; }
+      h1,h2,h3 { font-family:Inter,ui-sans-serif,system-ui,sans-serif; color:var(--ink); }
+      h1 { margin:14px 0 20px; font-size:clamp(3.1rem,6vw,5.8rem); letter-spacing:-.075em; }
+      h2 { margin:10px 0 0; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.06em; }
+      .lead,.section-copy,.focus p,.module-deck p,.milestone p,.dev-log p,.update p { color:var(--muted); font-size:1rem; line-height:1.7; }
+      .hero-actions { gap:18px; margin-top:28px; }
+      .button { min-height:0; padding:0 0 3px; border:0; border-bottom:1px solid var(--lavender); border-radius:0; color:var(--ink); background:transparent; font:.8rem "Cascadia Code","Ubuntu Mono",monospace; }
+      .button.primary { color:var(--lavender); border-color:var(--lavender); background:transparent; }
+      .button:hover { color:var(--lavender); border-color:var(--ink); transform:none; }
+      .button span { display:none; }
+      .hero-media { width:100%; margin:0; border:1px solid var(--line); background:#0a0a0c; box-shadow:none; }
+      .media-label { right:0; bottom:0; padding:8px 10px; border:0; border-top:1px solid var(--line); border-left:1px solid var(--line); background:var(--bg); color:var(--muted); font:.65rem "Cascadia Code","Ubuntu Mono",monospace; }
+      .section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.55fr); gap:48px; margin-bottom:34px; }
+      .section-copy { max-width:43ch; }
+      .timeline { border-top:1px solid var(--line); }
+      .timeline::before { display:none; } .milestone { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:30px; padding:26px 0; border-bottom:1px solid var(--line); }
+      .marker { display:none; } .milestone h3 { margin:0 0 9px; font-size:1.2rem; letter-spacing:-.035em; }
+      .status { align-self:start; min-width:0; padding:0; border:0; background:transparent; color:var(--quiet); font:.68rem "Cascadia Code","Ubuntu Mono",monospace; text-transform:none; text-align:right; }
+      .milestone--active .status { color:var(--lavender); border:0; background:transparent; box-shadow:none; }
+      .focus-grid,.roadmap-grid { gap:0; border-top:1px solid var(--line); }
+      .focus,.roadmap-card { min-height:0; padding:25px 0 28px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
+      .focus + .focus,.roadmap-card + .roadmap-card { border-left:1px solid var(--line); padding-left:24px; }
+      .focus h3,.roadmap-card h3 { margin:11px 0 8px; font-size:1.24rem; }
+      .roadmap-card::before,.roadmap-card::after { display:none; }
+      .roadmap-card ul { color:var(--muted); font-size:.9rem; }
+      .roadmap-card li { padding-left:13px; } .roadmap-card li::before { width:4px; height:4px; background:var(--lavender); box-shadow:none; }
+      .roadmap-card--upcoming { background:transparent; }
+      .module-deck { margin-top:34px; border-color:var(--line); background:transparent; }
+      .module-deck > div,.module-deck > div:first-child { min-height:0; padding:20px; border-left-color:var(--line); background:transparent; }
+      .module-deck > div::after { display:none; } .module-deck strong { font-family:Inter,ui-sans-serif,system-ui,sans-serif; color:var(--ink); }
+      .dev-log { grid-template-columns:180px minmax(0,1fr); gap:34px; padding:30px 0; border-top-color:var(--line); }
+      .version strong { color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+      .dev-log h3 { font-size:1.3rem; }
+      .log-list { color:var(--muted); font-size:.9rem; } .log-list li::before { color:var(--lavender); }
+      .update { padding:0; border:0; background:transparent; } .update h2 { max-width:520px; }
+      footer { width:100%; margin:0; padding:24px 0 38px; color:var(--quiet); font:.72rem "Cascadia Code","Ubuntu Mono",monospace; }
+      @media (max-width:760px) { .shell { width:min(100% - 32px,1440px); } .site-header { min-height:0; padding:15px 0; align-items:flex-start; flex-direction:column; gap:14px; } .editor-tabs { width:100%; gap:11px 16px; margin:0; flex-wrap:wrap; } .hero,.section-head { grid-template-columns:1fr; } .hero { gap:28px; padding:52px 0; } .hero-copy { padding:0; } main > section { padding:52px 0; } .hero-media { width:100%; margin:0; } .milestone { grid-template-columns:1fr; gap:8px; } .status { text-align:left; } .focus-grid,.roadmap-grid,.module-deck { grid-template-columns:1fr; } .focus + .focus,.roadmap-card + .roadmap-card { border-left:0; padding-left:0; } .module-deck > div { border-top:1px solid var(--line); border-left:0; } .dev-log { grid-template-columns:1fr; gap:14px; } .update { gap:20px; } footer { padding:24px 0 32px; } }
     </style>
   </head>
   <body>
@@ -87,8 +140,8 @@
     <script>
       (() => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const targets = [...document.querySelectorAll('h1, section h2')];
-        if (reduceMotion || !targets.length) return;
+        const targets = [];
+        if (reduceMotion || !targets.length) { /* Headings remain static in the project-documentation layout. */ }
 
         const activate = target => {
           targets.forEach(item => item.classList.toggle('is-active', item === target));
