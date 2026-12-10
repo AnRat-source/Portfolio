@@ -186,16 +186,16 @@
       .plain-panel p { margin: 0; line-height: 1.75; color: var(--muted); font-size: .91rem; }
       .about-layout { display: grid; grid-template-columns: minmax(230px, .66fr) minmax(0, 1.34fr); gap: 18px; }
       .about-portrait { position: relative; min-height: 430px; overflow: hidden; border: 1px solid var(--line); background: #151124; }
-      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: 22% 30%; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform, object-position; }
+      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.42); }
       .about-portrait img.is-visible { opacity: 1; animation: portrait-drift 60s ease-in-out both; }
-      @keyframes portrait-drift { 0% { object-position: 8% 14%; transform: translate3d(-3%, -2%, 0) scale(1.28); } 42% { object-position: 92% 38%; transform: translate3d(5%, -3%, 0) scale(1.4); } 76% { object-position: 64% 94%; transform: translate3d(2%, 5%, 0) scale(1.36); } 100% { object-position: 14% 72%; transform: translate3d(-4%, 3%, 0) scale(1.31); } }
+      @keyframes portrait-drift { 0% { transform: translate3d(-10%, -7%, 0) scale(1.42); } 42% { transform: translate3d(10%, -4%, 0) scale(1.42); } 76% { transform: translate3d(4%, 9%, 0) scale(1.42); } 100% { transform: translate3d(-8%, 6%, 0) scale(1.42); } }
       .about-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(10, 7, 22, .86) 100%); }
       .portrait-label { position: absolute; z-index: 1; right: 15px; bottom: 14px; left: 15px; color: #eee9ff; font: .66rem "DM Mono", monospace; letter-spacing: .08em; }
       @media (prefers-reduced-motion: reduce) { .about-portrait img { animation: none; object-position: center; transform: none; transition: none; } }
       .about-copy { display: grid; gap: 18px; }
       .about-intro { padding: 34px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(39, 29, 69, .7), rgba(12, 21, 38, .56)); }
       .about-intro h3 { max-width: 600px; margin: 0 0 15px; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.02; letter-spacing: -.06em; }
-      .rotating-name { display: inline-block; width: 9ch; color: var(--lavender); font-family: "DM Mono", monospace; letter-spacing: -.07em; white-space: nowrap; }
+      .rotating-name { display: inline-block; color: var(--lavender); font-family: "DM Mono", monospace; letter-spacing: -.07em; white-space: nowrap; }
       .name-cursor { display: inline-block; margin-left: .07em; color: var(--lavender); font: .78em "DM Mono", monospace; animation: name-cursor-blink 1s steps(1, end) infinite; }
       @keyframes name-cursor-blink { 50% { opacity: 0; } }
       .about-intro p { max-width: 650px; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
@@ -523,6 +523,8 @@
             const outgoing = frames[visible];
             const reveal = () => {
               incoming.onload = null;
+              outgoing.style.transform = getComputedStyle(outgoing).transform;
+              outgoing.style.animation = 'none';
               incoming.classList.add('is-visible');
               outgoing.classList.remove('is-visible');
               incoming.alt = 'Photo of AnRat';
@@ -530,6 +532,12 @@
               incoming.removeAttribute('aria-hidden');
               outgoing.setAttribute('aria-hidden', 'true');
               try { window.sessionStorage.setItem('anrat-last-about-photo', nextPhoto); } catch {}
+              window.setTimeout(() => {
+                if (!outgoing.classList.contains('is-visible')) {
+                  outgoing.style.animation = '';
+                  outgoing.style.transform = '';
+                }
+              }, 2900);
               visible = 1 - visible;
             };
             incoming.onload = reveal;
