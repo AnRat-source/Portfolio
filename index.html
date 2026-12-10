@@ -186,9 +186,12 @@
       .plain-panel p { margin: 0; line-height: 1.75; color: var(--muted); font-size: .91rem; }
       .about-layout { display: grid; grid-template-columns: minmax(230px, .66fr) minmax(0, 1.34fr); gap: 18px; }
       .about-portrait { position: relative; min-height: 430px; overflow: hidden; border: 1px solid var(--line); background: #151124; }
-      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center; filter: saturate(.84) contrast(1.04); }
+      .about-portrait img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: 22% 30%; filter: saturate(.84) contrast(1.04); opacity: 0; transition: opacity 2.8s ease; will-change: opacity, transform, object-position; animation: portrait-drift 360s ease-in-out both; }
+      .about-portrait img.is-visible { opacity: 1; }
+      @keyframes portrait-drift { 0% { object-position: 18% 24%; transform: scale(1.1); } 48% { object-position: 78% 68%; transform: scale(1.17); } 100% { object-position: 44% 78%; transform: scale(1.12); } }
       .about-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(10, 7, 22, .86) 100%); }
       .portrait-label { position: absolute; z-index: 1; right: 15px; bottom: 14px; left: 15px; color: #eee9ff; font: .66rem "DM Mono", monospace; letter-spacing: .08em; }
+      @media (prefers-reduced-motion: reduce) { .about-portrait img { animation: none; object-position: center; transform: none; transition: none; } }
       .about-copy { display: grid; gap: 18px; }
       .about-intro { padding: 34px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(39, 29, 69, .7), rgba(12, 21, 38, .56)); }
       .about-intro h3 { max-width: 600px; margin: 0 0 15px; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.02; letter-spacing: -.06em; }
@@ -359,7 +362,7 @@
         <section id="about" aria-labelledby="about-title">
           <div class="section-head"><div><span class="eyebrow">04 / about me</span><h2 id="about-title">Who am I?</h2></div><p class="section-copy">The person who made all this stuff.</p></div>
           <div class="about-layout">
-            <figure class="about-portrait"><img src="assets/anrat-portrait.jpg" alt="Portrait of AnRat" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
+            <figure class="about-portrait" data-portrait-slideshow><img class="is-visible" src="assets/aurafarming/file_0000000003a4821196e3da51f7464a52.png" alt="Photo of AnRat" loading="lazy" /><img alt="" aria-hidden="true" loading="lazy" /><figcaption class="portrait-label">ANRAT / SEPH · GAME DEV + DESIGN</figcaption></figure>
             <div class="about-copy">
               <article class="about-intro"><h3>Hi, I’m AnRat — you can call me Seph.</h3><p>I make games, websites, graphics, and whatever little side project has my attention that week. Most of my work starts as “wouldn’t it be cool if…” and ends with way too many tabs open, a bunch of notes, and something that actually works.</p></article>
               <div class="about-details">
@@ -482,6 +485,47 @@
           reducedMotion.addEventListener('change', restart);
           render();
           start();
+        }
+
+        function initialiseAboutSlideshow(portrait) {
+          const photos = [
+            'assets/aurafarming/file_0000000003a4821196e3da51f7464a52.png',
+            'assets/aurafarming/file_0000000019b881fab89c9ef3a75f51e4.png',
+            'assets/aurafarming/file_000000003c3c81fa8178d932bc6e9458.png',
+            'assets/aurafarming/file_0000000061d882118cfb182685ef5045.png',
+            'assets/aurafarming/file_0000000075848211b9203b71b003d21b.png',
+            'assets/aurafarming/file_0000000077f481fa8d641c7e969a2593.png',
+            'assets/aurafarming/file_0000000095f881fab6cdb0c01e6c8f4c.png',
+            'assets/aurafarming/file_00000000ae9c8211aac6a670fcbb59e1.png'
+          ];
+          const frames = [...portrait.querySelectorAll('img')];
+          if (frames.length < 2 || reducedMotion.matches) return;
+
+          const shuffle = values => [...values].sort(() => Math.random() - .5);
+          let visible = 0;
+          let upcoming = shuffle(photos.filter(photo => photo !== frames[visible].getAttribute('src')));
+
+          const revealNextPhoto = () => {
+            if (!upcoming.length) upcoming = shuffle(photos.filter(photo => photo !== frames[visible].getAttribute('src')));
+            const nextPhoto = upcoming.shift();
+            const incoming = frames[1 - visible];
+            const outgoing = frames[visible];
+            const reveal = () => {
+              incoming.onload = null;
+              incoming.classList.add('is-visible');
+              outgoing.classList.remove('is-visible');
+              incoming.alt = 'Photo of AnRat';
+              outgoing.alt = '';
+              incoming.removeAttribute('aria-hidden');
+              outgoing.setAttribute('aria-hidden', 'true');
+              visible = 1 - visible;
+            };
+            incoming.onload = reveal;
+            incoming.src = nextPhoto;
+            if (incoming.complete) reveal();
+          };
+
+          window.setInterval(revealNextPhoto, 6 * 60 * 1000);
         }
 
         document.querySelectorAll('[data-start-year]').forEach(element => {
@@ -923,6 +967,7 @@
 
         document.querySelectorAll('[aria-roledescription="carousel"]').forEach(initialiseCarousel);
         document.querySelectorAll('[data-featured-builds]').forEach(initialiseFeaturedBuilds);
+        document.querySelectorAll('[data-portrait-slideshow]').forEach(initialiseAboutSlideshow);
         (() => {
           const grid = document.querySelector('#contribution-grid');
           const status = document.querySelector('#github-status');
